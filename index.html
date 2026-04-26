@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gaba Finanzas — Asesoramiento Financiero Personalizado</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #E8C97A;
+    --gold-pale: #F5E8C0;
+    --dark: #0D0F0E;
+    --dark-2: #161A18;
+    --dark-3: #1E2420;
+    --mid: #2C3530;
+    --text: #E8E4DC;
+    --text-muted: #9A9589;
+    --white: #F9F6F0;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--dark);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  /* ── NOISE TEXTURE OVERLAY ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.3;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 24px 60px;
+    background: linear-gradient(to bottom, rgba(13,15,14,0.95) 0%, transparent 100%);
+    backdrop-filter: blur(2px);
+  }
+
+  .logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    font-weight: 300;
+    letter-spacing: 0.15em;
+    color: var(--gold);
+    text-transform: uppercase;
+  }
+
+  .logo span { color: var(--text); }
+
+  nav a {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 0.8rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    transition: color 0.3s;
+  }
+  nav a:hover { color: var(--gold); }
+
+  .nav-links { display: flex; gap: 36px; align-items: center; }
+
+  .nav-cta {
+    border: 1px solid var(--gold) !important;
+    color: var(--gold) !important;
+    padding: 10px 22px;
+    transition: background 0.3s, color 0.3s !important;
+  }
+  .nav-cta:hover { background: var(--gold) !important; color: var(--dark) !important; }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-left {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 140px 60px 80px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-tag {
+    font-size: 0.7rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 32px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    opacity: 0;
+    animation: fadeUp 1s 0.2s forwards;
+  }
+  .hero-tag::before {
+    content: '';
+    display: block;
+    width: 40px;
+    height: 1px;
+    background: var(--gold);
+  }
+
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3rem, 5vw, 5.5rem);
+    font-weight: 300;
+    line-height: 1.05;
+    color: var(--white);
+    margin-bottom: 28px;
+    opacity: 0;
+    animation: fadeUp 1s 0.4s forwards;
+  }
+
+  .hero-title em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .hero-desc {
+    font-size: 1rem;
+    line-height: 1.75;
+    color: var(--text-muted);
+    max-width: 420px;
+    margin-bottom: 48px;
+    opacity: 0;
+    animation: fadeUp 1s 0.6s forwards;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    opacity: 0;
+    animation: fadeUp 1s 0.8s forwards;
+  }
+
+  .btn-primary {
+    background: var(--gold);
+    color: var(--dark);
+    padding: 16px 36px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: background 0.3s, transform 0.2s;
+    display: inline-block;
+  }
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); }
+
+  .btn-ghost {
+    color: var(--text-muted);
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: color 0.3s;
+  }
+  .btn-ghost:hover { color: var(--gold); }
+  .btn-ghost::after { content: '→'; transition: transform 0.3s; }
+  .btn-ghost:hover::after { transform: translateX(4px); }
+
+  .hero-right {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-visual {
+    position: absolute;
+    inset: 0;
+    background: 
+      radial-gradient(ellipse at 60% 40%, rgba(201,168,76,0.12) 0%, transparent 60%),
+      radial-gradient(ellipse at 90% 80%, rgba(201,168,76,0.06) 0%, transparent 50%),
+      var(--dark-2);
+  }
+
+  /* Abstract chart lines */
+  .chart-svg {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    opacity: 0;
+    animation: fadeIn 2s 1.2s forwards;
+  }
+
+  .floating-card {
+    position: absolute;
+    background: rgba(22,26,24,0.9);
+    border: 1px solid rgba(201,168,76,0.2);
+    backdrop-filter: blur(20px);
+    padding: 24px 28px;
+    opacity: 0;
+  }
+
+  .card-1 {
+    top: 30%;
+    left: 10%;
+    animation: floatIn 1s 1.4s forwards;
+  }
+
+  .card-2 {
+    bottom: 25%;
+    right: 8%;
+    animation: floatIn 1s 1.7s forwards;
+  }
+
+  .card-stat {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.5rem;
+    font-weight: 300;
+    color: var(--gold);
+    line-height: 1;
+  }
+
+  .card-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-top: 6px;
+  }
+
+  .hero-divider {
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 1px;
+    background: linear-gradient(to bottom, transparent, rgba(201,168,76,0.3) 30%, rgba(201,168,76,0.3) 70%, transparent);
+  }
+
+  /* ── QUESTIONS SECTION ── */
+  .questions {
+    background: var(--dark-2);
+    padding: 120px 60px;
+    position: relative;
+  }
+
+  .section-tag {
+    font-size: 0.7rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .section-tag::before {
+    content: '';
+    display: block;
+    width: 40px;
+    height: 1px;
+    background: var(--gold);
+  }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.5rem, 4vw, 4rem);
+    font-weight: 300;
+    line-height: 1.1;
+    color: var(--white);
+    margin-bottom: 80px;
+    max-width: 600px;
+  }
+
+  .questions-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+  }
+
+  .q-item {
+    background: var(--dark-3);
+    padding: 40px 44px;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.4s;
+    cursor: default;
+  }
+
+  .q-item::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 2px;
+    background: var(--gold);
+    transform: scaleY(0);
+    transform-origin: bottom;
+    transition: transform 0.4s ease;
+  }
+
+  .q-item:hover { background: rgba(201,168,76,0.04); }
+  .q-item:hover::before { transform: scaleY(1); }
+
+  .q-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3.5rem;
+    font-weight: 300;
+    color: rgba(201,168,76,0.15);
+    line-height: 1;
+    margin-bottom: 16px;
+    transition: color 0.4s;
+  }
+  .q-item:hover .q-num { color: rgba(201,168,76,0.3); }
+
+  .q-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    font-weight: 400;
+    font-style: italic;
+    color: var(--white);
+    line-height: 1.4;
+  }
+
+  /* ── SERVICE SECTION ── */
+  .service {
+    padding: 120px 60px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 100px;
+    align-items: start;
+  }
+
+  .service-left { position: sticky; top: 120px; }
+
+  .service-description {
+    font-size: 1rem;
+    line-height: 1.9;
+    color: var(--text-muted);
+    margin-bottom: 32px;
+  }
+
+  .service-note {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.15rem;
+    font-style: italic;
+    color: var(--text-muted);
+    border-left: 1px solid rgba(201,168,76,0.3);
+    padding-left: 20px;
+  }
+
+  .service-right {}
+
+  .includes-title {
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 32px;
+  }
+
+  .include-item {
+    display: flex;
+    gap: 20px;
+    padding: 28px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    align-items: flex-start;
+  }
+
+  .include-icon {
+    width: 32px;
+    height: 32px;
+    border: 1px solid rgba(201,168,76,0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    color: var(--gold);
+    font-size: 0.85rem;
+    margin-top: 2px;
+  }
+
+  .include-text h4 {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--white);
+    margin-bottom: 6px;
+    letter-spacing: 0.02em;
+  }
+
+  .include-text p {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    line-height: 1.6;
+  }
+
+  /* ── PRICING ── */
+  .pricing {
+    background: var(--dark-2);
+    padding: 120px 60px;
+    text-align: center;
+  }
+
+  .pricing-cards {
+    display: flex;
+    gap: 2px;
+    margin-top: 80px;
+    max-width: 900px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .price-card {
+    flex: 1;
+    background: var(--dark-3);
+    padding: 50px 40px;
+    position: relative;
+    text-align: left;
+    transition: transform 0.3s;
+  }
+
+  .price-card:hover { transform: translateY(-6px); }
+
+  .price-card.featured {
+    background: var(--mid);
+    border: 1px solid rgba(201,168,76,0.4);
+  }
+
+  .featured-badge {
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--gold);
+    color: var(--dark);
+    font-size: 0.65rem;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    padding: 5px 16px;
+    white-space: nowrap;
+  }
+
+  .price-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 20px;
+  }
+
+  .price-amount {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 4rem;
+    font-weight: 300;
+    color: var(--gold);
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+
+  .price-was {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    text-decoration: line-through;
+    margin-bottom: 24px;
+  }
+
+  .price-desc {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    line-height: 1.7;
+    margin-bottom: 36px;
+    padding-top: 24px;
+    border-top: 1px solid rgba(255,255,255,0.06);
+  }
+
+  .price-cta {
+    display: block;
+    text-align: center;
+    padding: 14px 24px;
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: all 0.3s;
+  }
+
+  .price-card:not(.featured) .price-cta {
+    border: 1px solid rgba(201,168,76,0.3);
+    color: var(--gold);
+  }
+  .price-card:not(.featured) .price-cta:hover {
+    background: rgba(201,168,76,0.08);
+  }
+
+  .price-card.featured .price-cta {
+    background: var(--gold);
+    color: var(--dark);
+    font-weight: 500;
+  }
+  .price-card.featured .price-cta:hover { background: var(--gold-light); }
+
+  /* ── CTA BAND ── */
+  .cta-band {
+    padding: 140px 60px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cta-band::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 50% 50%, rgba(201,168,76,0.08) 0%, transparent 70%);
+  }
+
+  .cta-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3rem, 5vw, 5rem);
+    font-weight: 300;
+    line-height: 1.1;
+    color: var(--white);
+    margin-bottom: 24px;
+    position: relative;
+  }
+
+  .cta-title em { color: var(--gold); font-style: italic; }
+
+  .cta-sub {
+    font-size: 1rem;
+    color: var(--text-muted);
+    max-width: 500px;
+    margin: 0 auto 48px;
+    line-height: 1.7;
+    position: relative;
+  }
+
+  .cta-actions {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    position: relative;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--dark-2);
+    border-top: 1px solid rgba(255,255,255,0.05);
+    padding: 50px 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .footer-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem;
+    font-weight: 300;
+    letter-spacing: 0.15em;
+    color: var(--gold);
+    text-transform: uppercase;
+  }
+
+  .footer-text {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    letter-spacing: 0.05em;
+  }
+
+  .footer-disclaimer {
+    font-size: 0.68rem;
+    color: rgba(154,149,137,0.5);
+    max-width: 380px;
+    line-height: 1.6;
+    text-align: right;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+
+  @keyframes floatIn {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes drawLine {
+    from { stroke-dashoffset: 2000; }
+    to   { stroke-dashoffset: 0; }
+  }
+
+  .line-animated {
+    stroke-dasharray: 2000;
+    stroke-dashoffset: 2000;
+    animation: drawLine 3s 1.5s ease forwards;
+  }
+
+  /* ── SCROLL REVEAL ── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    nav { padding: 20px 24px; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; min-height: auto; }
+    .hero-left { padding: 120px 24px 60px; }
+    .hero-right { height: 360px; }
+    .questions { padding: 80px 24px; }
+    .questions-grid { grid-template-columns: 1fr; }
+    .service { grid-template-columns: 1fr; padding: 80px 24px; gap: 60px; }
+    .service-left { position: static; }
+    .pricing { padding: 80px 24px; }
+    .pricing-cards { flex-direction: column; }
+    .cta-band { padding: 100px 24px; }
+    .cta-actions { flex-direction: column; align-items: center; }
+    footer { flex-direction: column; gap: 20px; text-align: center; }
+    .footer-disclaimer { text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">Gaba <span>Finanzas</span></div>
+  <div class="nav-links">
+    <a href="#servicio">Servicio</a>
+    <a href="#precios">Precios</a>
+    <a href="https://wa.me/34672978308?text=Hola%20Albert%2C%20me%20interesa%20el%20servicio%20de%20asesoramiento%20financiero" target="_blank" class="nav-cta">Solicitar informe</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-tag">Asesoramiento financiero personalizado</div>
+    <h1 class="hero-title">
+      Tu dinero,<br>
+      con una <em>estrategia</em><br>
+      a tu medida.
+    </h1>
+    <p class="hero-desc">
+      Estudio tu perfil, analizo tus objetivos y elaboro un informe de inversión claro y realista. 
+      Pensado para quien quiere empezar a invertir sin necesidad de dominar el tema.
+    </p>
+    <div class="hero-actions">
+      <a href="#contacto" class="btn-primary">Solicitar mi informe</a>
+      <a href="#servicio" class="btn-ghost">Conoce el servicio</a>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="hero-visual"></div>
+    <div class="hero-divider"></div>
+
+    <!-- Abstract wealth chart -->
+    <svg class="chart-svg" viewBox="0 0 600 400" fill="none" xmlns="http://www.w3.org/2000/svg" style="opacity:0;animation:fadeIn 2s 1.2s forwards;">
+      <line x1="60" y1="350" x2="560" y2="350" stroke="rgba(201,168,76,0.12)" stroke-width="1"/>
+      <line x1="60" y1="280" x2="560" y2="280" stroke="rgba(201,168,76,0.07)" stroke-width="1"/>
+      <line x1="60" y1="210" x2="560" y2="210" stroke="rgba(201,168,76,0.07)" stroke-width="1"/>
+      <line x1="60" y1="140" x2="560" y2="140" stroke="rgba(201,168,76,0.07)" stroke-width="1"/>
+      <polyline class="line-animated" points="60,320 130,290 200,270 270,240 340,200 410,160 480,120 560,80"
+        stroke="rgba(201,168,76,0.5)" stroke-width="1.5" fill="none"/>
+      <polyline class="line-animated" points="60,330 130,320 200,310 270,290 340,260 410,240 480,200 560,180"
+        stroke="rgba(201,168,76,0.2)" stroke-width="1" fill="none" style="animation-delay:2s"/>
+      <defs>
+        <linearGradient id="fill" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="rgba(201,168,76,0.15)"/>
+          <stop offset="100%" stop-color="rgba(201,168,76,0)"/>
+        </linearGradient>
+      </defs>
+      <polygon points="60,320 130,290 200,270 270,240 340,200 410,160 480,120 560,80 560,350 60,350" fill="url(#fill)" opacity="0.4"/>
+    </svg>
+
+    <!-- Floating stat cards -->
+    <div class="floating-card card-1">
+      <div class="card-stat">+30%</div>
+      <div class="card-label">Potencial de rendimiento medio anual</div>
+    </div>
+    <div class="floating-card card-2">
+      <div class="card-stat">100€</div>
+      <div class="card-label">Primeros 10 clientes</div>
+    </div>
+  </div>
+</section>
+
+<!-- QUESTIONS -->
+<section class="questions" id="preguntas">
+  <div class="section-tag reveal">¿Te identificas?</div>
+  <h2 class="section-title reveal">Las preguntas que quizás llevas tiempo haciéndote</h2>
+
+  <div class="questions-grid">
+    <div class="q-item reveal">
+      <div class="q-num">01</div>
+      <p class="q-text">¿Cuánto dinero tienes parado sin generar nada?</p>
+    </div>
+    <div class="q-item reveal">
+      <div class="q-num">02</div>
+      <p class="q-text">¿Te preocupa no estar invirtiendo bien tu dinero?</p>
+    </div>
+    <div class="q-item reveal">
+      <div class="q-num">03</div>
+      <p class="q-text">¿Sabes realmente qué riesgo puedes asumir?</p>
+    </div>
+    <div class="q-item reveal">
+      <div class="q-num">04</div>
+      <p class="q-text">¿Demasiados productos sin saber por dónde empezar?</p>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICE -->
+<section class="service" id="servicio">
+  <div class="service-left">
+    <div class="section-tag reveal">El servicio</div>
+    <h2 class="section-title reveal" style="margin-bottom:28px;">Un plan claro, realista y hecho para ti</h2>
+    <p class="service-description reveal">
+      Este servicio consiste en un estudio personalizado de tu situación financiera, 
+      un análisis de tu perfil como inversor y la elaboración de un informe de asesoramiento a medida.
+    </p>
+    <p class="service-description reveal">
+      No gestiono tu dinero ni realizo operaciones por ti. A partir de la información 
+      facilitada, planteo una estrategia financiera personalizada con simulaciones y 
+      distintas alternativas de inversión adaptadas a tu perfil y objetivos.
+    </p>
+    <p class="service-note reveal">
+      Tú decides libremente si aplicar o no las recomendaciones del informe.
+    </p>
+  </div>
+
+  <div class="service-right">
+    <div class="includes-title reveal">¿Qué incluye?</div>
+
+    <div class="include-item reveal">
+      <div class="include-icon">①</div>
+      <div class="include-text">
+        <h4>Reunión inicial (30-60 min)</h4>
+        <p>Conversación para entender tu situación financiera actual, tus objetivos y tu horizonte temporal.</p>
+      </div>
+    </div>
+
+    <div class="include-item reveal">
+      <div class="include-icon">②</div>
+      <div class="include-text">
+        <h4>Cuestionario de perfil inversor</h4>
+        <p>Análisis detallado para identificar tu tolerancia al riesgo y tus necesidades de liquidez.</p>
+      </div>
+    </div>
+
+    <div class="include-item reveal">
+      <div class="include-icon">③</div>
+      <div class="include-text">
+        <h4>Informe personalizado completo</h4>
+        <p>Asignación de activos sugerida (%), horizonte temporal, liquidez necesaria y recomendaciones prácticas: ETF, Índices, DCA, metales preciosos y más.</p>
+      </div>
+    </div>
+
+    <div class="include-item reveal">
+      <div class="include-icon">④</div>
+      <div class="include-text">
+        <h4>Reunión de cierre (30-60 min)</h4>
+        <p>Revisión del informe, resolución de dudas y adaptaciones finales a tu caso concreto.</p>
+      </div>
+    </div>
+
+    <div class="include-item reveal" style="border-bottom:none;">
+      <div class="include-icon" style="border-color:rgba(154,149,137,0.2);color:var(--text-muted);">✕</div>
+      <div class="include-text">
+        <h4 style="color:var(--text-muted);">No incluye seguimiento continuo</h4>
+        <p>Las reuniones o seguimiento del plan adicionales son opcionales. Consultas extra disponibles por separado.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="pricing" id="precios">
+  <div class="section-tag reveal" style="justify-content:center;">Precios</div>
+  <h2 class="section-title reveal" style="margin:0 auto 0;text-align:center;">Inversión en tu futuro financiero</h2>
+
+  <div class="pricing-cards">
+
+    <div class="price-card featured reveal">
+      <div class="featured-badge">Oferta lanzamiento · 10 primeros clientes</div>
+      <div class="price-label">Informe personalizado</div>
+      <div class="price-amount">100€</div>
+      <div class="price-was">Precio habitual: 250€</div>
+      <p class="price-desc">
+        Informe completo con análisis de perfil, asignación de activos, simulaciones y recomendaciones. 
+        Incluye las dos reuniones (inicio y cierre).
+      </p>
+      <a href="https://wa.me/34672978308?text=Hola%20Albert%2C%20me%20interesa%20el%20informe%20personalizado%20(oferta%20lanzamiento)" target="_blank" class="price-cta">Quiero mi informe</a>
+    </div>
+
+    <div class="price-card reveal">
+      <div class="price-label">Precio estándar</div>
+      <div class="price-amount">250€</div>
+      <div style="height:32px;margin-bottom:24px;"></div>
+      <p class="price-desc">
+        Misma metodología y calidad. Informe completo con las dos reuniones incluidas. 
+        Sin condición de orden de llegada.
+      </p>
+      <a href="https://wa.me/34672978308?text=Hola%20Albert%2C%20me%20interesa%20el%20servicio%20de%20asesoramiento%20financiero" target="_blank" class="price-cta">Contactar</a>
+    </div>
+
+    <div class="price-card reveal">
+      <div class="price-label">Consulta adicional</div>
+      <div class="price-amount">30€</div>
+      <div style="height:32px;margin-bottom:24px;"></div>
+      <p class="price-desc">
+        Sesión de 1 hora para resolver dudas, revisar el plan o ampliar análisis una vez entregado el informe.
+      </p>
+      <a href="https://wa.me/34672978308?text=Hola%20Albert%2C%20me%20interesa%20reservar%20una%20consulta%20adicional" target="_blank" class="price-cta">Reservar sesión</a>
+    </div>
+
+  </div>
+</section>
+
+<!-- CTA BAND -->
+<section class="cta-band" id="contacto">
+  <h2 class="cta-title reveal">¿Listo para que tu dinero<br><em>trabaje por ti?</em></h2>
+  <p class="cta-sub reveal">
+    Si estás interesado, envíame un mensaje directo y valoramos si tu caso encaja. 
+    Sin compromiso. Primera toma de contacto gratuita.
+  </p>
+  <div class="cta-actions reveal">
+    <a href="https://wa.me/34672978308?text=Hola%20Albert%2C%20me%20interesa%20el%20servicio%20de%20asesoramiento%20financiero%20personalizado" target="_blank" class="btn-primary" style="display:flex;align-items:center;gap:10px;">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.117.549 4.107 1.51 5.843L.057 23.215a.75.75 0 0 0 .916.932l5.624-1.476A11.952 11.952 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.75a9.718 9.718 0 0 1-4.951-1.355l-.355-.211-3.677.964.981-3.585-.231-.369A9.718 9.718 0 0 1 2.25 12C2.25 6.615 6.615 2.25 12 2.25S21.75 6.615 21.75 12 17.385 21.75 12 21.75z"/></svg>
+      WhatsApp
+    </a>
+    <a href="mailto:albert.gabalda03@gmail.com" class="btn-ghost">albert.gabalda03@gmail.com</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Gaba Finanzas</div>
+  <div class="footer-text">© 2026 · Asesoramiento financiero personalizado</div>
+  <div class="footer-disclaimer">
+    Este servicio es de naturaleza informativa y orientativa. No constituye gestión de carteras ni asesoramiento regulado. El cliente decide libremente si aplica las recomendaciones.
+  </div>
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), 100);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
